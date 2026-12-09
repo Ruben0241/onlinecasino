@@ -1,0 +1,11 @@
+{
+  "name": "katalanisch-trainer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --outfile=public/app.js && cp node_modules/chessground/assets/chessground.base.css node_modules/chessground/assets/chessground.brown.css node_modules/chessground/assets/chessground.cburnett.css public/",
+    "validate": "node tools/validate.mjs"
+  },
+  "dependencies": { "chess.js": "^1.4.0", "chessground": "^9.2.1" },
+  "devDependencies": { "esbuild": "*" }
+}

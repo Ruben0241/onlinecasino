@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalanisch-Trainer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♞</text></svg>">
+<link rel="stylesheet" href="chessground.base.css">
+<link rel="stylesheet" href="chessground.brown.css">
+<link rel="stylesheet" href="chessground.cburnett.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="train">
+<header>
+  <h1>♞ Katalanisch-Trainer</h1>
+  <nav class="tabs">
+    <button id="tabTrain" class="active">Training</button>
+    <button id="tabLearn">Linien lernen</button>
+  </nav>
+  <div class="side">
+    <button id="sideW" class="active">Weiß · eröffnen</button>
+    <button id="sideB">Schwarz · verteidigen</button>
+  </div>
+</header>
+
+<main>
+  <section class="board-col">
+    <div id="boardWrap"><div id="board" class="cg-wrap"></div></div>
+    <div class="train-only controls">
+      <button id="btnHint" title="Taste H">💡 Hinweis</button>
+      <button id="btnBack" title="Pfeil links">↶ Zurück</button>
+      <button id="btnNew" class="primary" title="Taste N">Nächste Linie ▶</button>
+    </div>
+    <div class="learn-only controls">
+      <button id="lFirst">⏮</button><button id="lPrev">◀</button><button id="lNext">▶</button><button id="lLast">⏭</button>
+      <button id="lFlip" title="Brett drehen">⇅</button>
+      <button id="lTrain" class="primary">Diese Linie trainieren</button>
+    </div>
+  </section>
+
+  <section class="panel train-only">
+    <div id="status" class="status neutral">…</div>
+    <div class="card"><h3>Variante</h3><div id="target"></div></div>
+    <div class="card"><h3>Erklärung</h3><div id="comment" class="comment empty"></div></div>
+    <div class="card"><h3>Partie</h3><div id="moves" class="moves"></div></div>
+    <div class="card">
+      <h3>Varianten im Training</h3>
+      <div id="groups"></div>
+      <label class="grp opt"><input type="checkbox" id="autoNext"> <span>Automatisch nächste Linie</span></label>
+    </div>
+    <div class="card"><h3>Fortschritt</h3><div id="progress"></div>
+      <button id="btnReset" class="link">Fortschritt zurücksetzen</button></div>
+  </section>
+
+  <section class="panel learn-only">
+    <div class="card"><h3 id="learnTitle"></h3><div id="learnMoves" class="moves"></div></div>
+    <div class="card"><h3>Erklärung</h3><div id="learnComment" class="comment"></div></div>
+    <div class="card"><h3>Buchzüge hier</h3><div id="learnBranches"></div></div>
+    <div class="card"><h3>Grundideen</h3><ul id="ideas"></ul></div>
+    <div class="card"><h3>Alle Linien</h3><div id="lineList"></div></div>
+  </section>
+</main>
+<footer>Weiß: spiele den Katalanen gegen zufällige schwarze Verteidigungen. Schwarz: verteidige dich gegen zufällige weiße Systeme. Schwache Linien kommen öfter dran.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
